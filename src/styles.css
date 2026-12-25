@@ -165,3 +165,39 @@
     transform: scaleX(1);
   }
 }
+/* =====================================
+   REDPAY WINTER SNOW ANIMATION
+===================================== */
+
+@keyframes redpay-snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+
+  25% {
+    transform: translate3d(var(--snow-drift), 25vh, 0);
+  }
+
+  50% {
+    transform: translate3d(
+      calc(var(--snow-drift) * -0.5),
+      50vh,
+      0
+    );
+  }
+
+  75% {
+    transform: translate3d(var(--snow-drift), 75vh, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+/* Keep snow above the dashboard but below interactive controls */
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none !important;
+  }
+}
